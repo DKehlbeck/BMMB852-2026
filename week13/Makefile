@@ -1,4 +1,13 @@
 SHELL := /bin/bash
+.DEFAULT_GOAL := info
+
+info:
+	@printf "  info           List available targets and what they do (default)\n"
+	@printf "  download       Download the R scripts and generate simulated counts\n"
+	@printf "  expression     Run edgeR and DESeq2 differential expression analyses\n"
+	@printf "  summarize_deg  Summarize the edgeR and DESeq2 results\n"
+	@printf "  combine_deg    Combine the edgeR and DESeq2 results\n"
+	@printf "  all            Run download, expression, summarize_deg, and combine_deg\n"
 
 download:
 	mkdir -p src
