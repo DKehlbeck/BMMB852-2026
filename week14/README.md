@@ -111,25 +111,35 @@ larger plots. `counts` displays the values in the input matrix (raw counts for
 ```bash
 Rscript src/pca.r --filter none --norm none --transform none --stat none -o plots/pca_A
 ```
-![PCA A: Raw counts without preprocessing](plots/pca_A.png)
+<img src="plots/pca_A.png" alt="PCA A: Raw counts without preprocessing" width="50%">
+
+
 
 **B: Gene_counts with all preprocessing (filterByExpr + TMM + log2 CPM)**
 ```bash
 Rscript src/pca.r --filter filterByExpr --norm tmm --transform logcpm --stat none -o plots/pca_B
 ```
-![PCA B: Filtered, TMM-normalized log2 CPM](plots/pca_B.png)
+<img src="plots/pca_B.png" alt="PCA B: Filtered, TMM-normalized log2 CPM" width="50%">
+
+When we compare this to the previous class results we see there is both similar scaling and clustering for the raw, filtered, and normallized counts, before any differential gene expression analysis.
+
+<img src="plots/class_pca.png" alt="Class PCA example" width="50%">
+
 
 **C: genes from edger.csv, no low-count filtering, no FDR cutoff**
 ```bash
 Rscript src/pca.r --filter none --stat fdr --direction gt --cutoff 0 -o plots/pca_C
 ```
-![PCA C: EdgeR genes without low-count or FDR filtering](plots/pca_C.png)
+<img src="plots/pca_C.png" alt="PCA C: EdgeR genes without low-count or FDR filtering" width="50%">
 
 **D: Genes from edger.csv, with filtering and an FDR cutoff**
 ```bash
 Rscript src/pca.r --filter filterByExpr --stat fdr --direction lt --cutoff 0.05 -o plots/pca_D
 ```
-![PCA D: Filtered EdgeR genes with FDR below 0.05](plots/pca_D.png)
+<img src="plots/pca_D.png" alt="PCA D: Filtered EdgeR genes with FDR below 0.05" width="50%">
+
+When compare this with the plots from the class example, the plots appear slightly differently. This could be due to underylign differences in the Deseq2 vs Edger, however the scales of the two plots are within similar ranges, but plotted on different dimensions which may be the primariy difference.
+<img src="plots/class_pca_fdr.png" alt="Class PCA with FDR filtering" width="50%">
 
 
 ### Heatmap filtering comparisons
@@ -137,26 +147,26 @@ A: All genes in heatmap (capped at 500)
 ```bash
 Rscript src/heatmap.r -c gene_counts.csv -o plots/heatmap_A
 ```
-![Heatmap A: Gene counts](plots/heatmap_A.png)
+<img src="plots/heatmap_A.png" alt="Heatmap A: Gene counts" width="50%">
 
 B: All genes after normalization within edger, but no FDR filtering for significantally differentially expressed genes
 ```bash
 Rscript src/heatmap.r -c edger.csv -o plots/heatmap_B
 ```
-![Heatmap B: edgeR counts without FDR filtering](plots/heatmap_B.png)
+<img src="plots/heatmap_B.png" alt="Heatmap B: edgeR counts without FDR filtering" width="50%">
 
 
 C: Edger classified differnetially expressed genes, top 500 most variable genes
 ```bash
 Rscript src/heatmap.r -c edger.csv -f 0.05 -o plots/heatmap_C
 ```
-![Heatmap C: edgeR counts with FDR filtering](plots/heatmap_C.png)
+<img src="plots/heatmap_C.png" alt="Heatmap C: edgeR counts with FDR filtering" width="50%">
 
 D: Top 27 highest differentially expressed genes 
 ```bash
 Rscript src/heatmap.r -d design.csv -c edger.csv -f 0.05 -n 27 -o plots/heatmap_top27
 ```
-![Heatmap D: Top 27 genes](plots/heatmap_top27.png)
+<img src="plots/heatmap_top27.png" alt="Heatmap D: Top 27 genes" width="50%">
 
 ### Heatmap select genes
 To implement a new feature, and investigate the genes specifically mentioned as being differentially expressed in the paper, the following command & flags were used to filter for the specific genes mentioned in the text:
@@ -166,11 +176,11 @@ Rscript src/heatmap.r -c edger.csv -f 0.05 -g "DUSP1,KLF15,PER1,TSC22D3,C7,CCDC6
 ```
 
 Looking at this data we can confirm DUSP1, KLF15, PER1, TSC22D3, C7, CCDC69, CRISPLD2, were all differentially upregulated and included on a single plot, independently validating their results.
-![Heatmap of selected differentially expressed genes](plots/heatmap_targets.png)
+<img src="plots/heatmap_targets.png" alt="Heatmap of selected differentially expressed genes" width="50%">
 
 
 To consider the read counts of these individual samples another flag, --cell-values counts was used to overlay the read count information over the z-score colored heatmap cells, all of which pass the eye test, though Dex control conditions have a bit lower expression which is not seen in their Dex treated counterparts.
 ```bash
 Rscript src/heatmap.r -c edger.csv -f 0.05 -g "DUSP1,KLF15,PER1,TSC22D3,C7,CCDC69,CRISPLD2" -n 7 --cell-values counts -o plots/heatmap_targets_counts
 ```
-![Selected-gene heatmap with input values labeled in each cell](plots/heatmap_targets_counts.png)
+<img src="plots/heatmap_targets_counts.png" alt="Selected-gene heatmap with input values labeled in each cell" width="50%">
