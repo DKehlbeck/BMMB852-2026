@@ -9,7 +9,7 @@ download:
 enrichment:
 	Rscript src/enrich.r
 
-plot:
+plots:
 	Rscript src/GOdotplot.r
 	Rscript src/heatmap.r
 	Rscript src/chordplot.r
